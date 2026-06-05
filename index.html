@@ -131,15 +131,67 @@
   <div class="container">
     <header>
       <h1>Zian</h1>
-      <p class="tagline">building things with AI · multi-agent · voice · chrome extensions</p>
+      <p class="tagline">building things with AI · multi-agent · voice · automation</p>
       <div class="social-links">
         <a href="https://github.com/Zian-anson" target="_blank">GitHub</a>
+        <a href="resume.pdf" target="_blank">Resume</a>
       </div>
     </header>
 
     <section>
       <p class="section-title">Projects</p>
       <div class="project-list">
+
+        <div class="project">
+          <div class="project-header">
+            <span class="project-name">多 Agent 情报搜集系统</span>
+            <span class="project-lang">Python · FastAPI</span>
+          </div>
+          <p class="project-desc">
+            多源科技/产业情报自动搜集系统。4 类采集 Agent（Gemini 关键词搜索 / RSS / GitHub / 爬虫）
+            并行采集，自动去重、分级（S/A/B）、三维度分类。集成 RAG 对话助手和 Obsidian 知识库同步。
+          </p>
+          <div class="project-tags">
+            <span class="tag">multi-agent</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Gemini</span>
+            <span class="tag">DeepSeek</span>
+            <span class="tag">RAG</span>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-header">
+            <span class="project-name">NEOLAF 商旅报销系统</span>
+            <span class="project-lang">Python · 飞书 API</span>
+          </div>
+          <p class="project-desc">
+            为 NEOLAF Inc. 开发的 AI 智能报销系统。三盒子本体架构（T-BOX/A-BOX/R-BOX）驱动
+            推理引擎，集成豆包 OCR 发票识别、DeepSeek 合规审查、飞书多维表存储、百度验真。
+          </p>
+          <div class="project-tags">
+            <span class="tag">ontology</span>
+            <span class="tag">DeepSeek</span>
+            <span class="tag">OCR</span>
+            <span class="tag">Feishu API</span>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-header">
+            <span class="project-name">AI 有声书创作工具</span>
+            <span class="project-lang">Python</span>
+          </div>
+          <p class="project-desc">
+            CosyVoice2 TTS 驱动的文本转有声书工具。支持多角色声音分配（旁白/男主/女主/反派），
+            完整管线：TXT → 分章节 → 逐段 TTS → 合并 MP3。
+          </p>
+          <div class="project-tags">
+            <span class="tag">TTS</span>
+            <span class="tag">CosyVoice2</span>
+            <span class="tag">audio</span>
+          </div>
+        </div>
 
         <div class="project">
           <div class="project-header">
@@ -168,7 +220,7 @@
           <p class="project-desc">
             面向高校教育场景的 AI 导航助手 Chrome 扩展。语音/文字输入在教学平台上
             定位功能、理解课程内容、完成学习任务。DeepSeek + SiliconFlow（ASR/TTS）
-            驱动，SVG 数字人交互，5 级选择器降级引擎。
+            驱动，SVG 数字人交互。第三届教育数字人大赛全国三等奖。
           </p>
           <div class="project-tags">
             <span class="tag">Chrome Extension MV3</span>
