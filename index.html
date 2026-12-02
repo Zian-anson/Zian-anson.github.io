@@ -3,73 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
   <title>牛保康 · Zian</title>
-  <meta name="description" content="牛保康（Niu Baokang / Zian）。用 AI 编程做产品。">
+  <meta name="description" content="牛保康（Niu Baokang · Zian）。用 AI 编程做产品：定需求、做架构判断、验收结果。">
+  <meta name="author" content="牛保康">
+  <meta name="theme-color" content="#f3f1eb">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://zian-anson.github.io/">
+  <meta property="og:title" content="牛保康 · Zian">
+  <meta property="og:description" content="用 AI 编程做产品：定需求、做架构判断、验收结果。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zian-anson.github.io/">
+  <meta property="og:locale" content="zh_CN">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --paper: #f3f1eb;
+      --ink: #1c1b17;
+      --quiet: #4f4c45;
+      --rule: #ddd8cc;
+      --underline: rgba(28, 27, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      color-scheme: light;
+      background: var(--paper);
+    }
+
     body {
+      margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-      color: #e2e8f0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
-      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.85;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { width: 100%; max-width: 820px; margin: 0 auto; padding: 4rem 2rem; }
 
-    header { text-align: center; }
-    h1 {
-      font-size: 3.2rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, #00d2ff, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .tagline {
-      color: rgba(255,255,255,0.55);
-      font-size: 1.1rem;
-      margin-top: 0.5rem;
-    }
-    .tagline-sub {
-      color: rgba(255,255,255,0.45);
-      font-size: 0.95rem;
-      margin-top: 0.35rem;
-    }
-    .social-links {
-      margin-top: 1.2rem;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.8rem 1.5rem;
-    }
-    .social-links a {
-      color: #a78bfa;
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: 0.75rem;
+      transform: translateY(-150%);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.45rem 0.7rem;
       text-decoration: none;
-      font-size: 0.95rem;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.25s;
+      z-index: 2;
     }
-    .social-links a:hover { border-color: #a78bfa; }
 
-    @media (max-width: 600px) {
-      .container { padding: 2rem 1.2rem; }
-      h1 { font-size: 2.4rem; }
+    .skip:focus {
+      transform: none;
+    }
+
+    .letterhead {
+      height: 3px;
+      background: var(--ink);
+    }
+
+    .page {
+      width: min(38rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: clamp(2.75rem, 9vh, 5.5rem) 0 clamp(3rem, 8vh, 5rem);
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(2.25rem, 5vw, 3.15rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .latin {
+      margin-top: 0.55rem;
+      color: var(--quiet);
+      font-size: 1.02rem;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+
+    .section {
+      margin-top: 2.4rem;
+      padding-top: 1.7rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .lead {
+      font-size: clamp(1.15rem, 2.4vw, 1.32rem);
+      font-weight: 600;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    .intro p + p {
+      margin-top: 1.15rem;
+      line-height: 1.95;
+      text-wrap: pretty;
+      line-break: strict;
+    }
+
+    .keep { white-space: nowrap; }
+
+    @media (max-width: 640px) {
+      .lead-part { display: block; }
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 0.85rem;
+    }
+
+    dl { margin: 0; }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+      column-gap: 1rem;
+      align-items: baseline;
+      padding: 0.15rem 0;
+    }
+
+    .contact-row + .contact-row {
+      margin-top: 0.15rem;
+    }
+
+    dt {
+      color: var(--quiet);
+      font-weight: 400;
+    }
+
+    dd { margin: 0; }
+
+    dd a {
+      display: inline-block;
+      padding: 0.4rem 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-line: underline;
+      text-decoration-color: var(--underline);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      text-decoration-skip-ink: auto;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    a:focus { outline: none; }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background: #e4d7c0;
+      color: var(--ink);
+    }
+
+    @media (max-width: 340px) {
+      .page { width: min(38rem, calc(100% - 2rem)); }
+      .contact-row {
+        grid-template-columns: 1fr;
+        row-gap: 0;
+        padding: 0.35rem 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+
+    @media print {
+      .letterhead, .skip { display: none; }
+      body { background: #fff; color: #000; }
+      a { text-decoration: underline; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <a class="skip" href="#content">跳到正文</a>
+  <div class="letterhead" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="masthead">
       <h1>牛保康</h1>
-      <p class="tagline">Niu Baokang · Zian</p>
-      <p class="tagline-sub">用 AI 编程做产品：定需求、做架构判断、验收结果</p>
-      <div class="social-links">
-        <a href="https://github.com/Zian-anson" target="_blank">GitHub</a>
-        <a href="mailto:477448198@qq.com">Email</a>
-      </div>
+      <p class="latin" lang="en">Niu Baokang · Zian</p>
     </header>
+
+    <main id="content">
+      <section class="section intro" aria-label="简介">
+        <p class="lead"><span class="lead-part">用 <span class="keep">AI 编程</span>做产品：</span><span class="lead-part">定需求、做<span class="keep">架构判断</span>、验收结果</span></p>
+        <p>我用 <span class="keep">AI 编程</span>做产品，自己负责<span class="keep">定需求</span>、<span class="keep">做架构判断</span>和<span class="keep">验收结果</span>。<span class="keep">代码可以和 AI 一起写。</span>要<span class="keep">做什么</span>、<span class="keep">结构是否成立</span>、做出来的东西<span class="keep">能不能用</span>，<span class="keep">这些由我来判断。</span></p>
+      </section>
+      <!-- 作品区以后放在这里：main 内、简介之后，沿用 section 的分隔。 -->
+    </main>
+
+    <footer class="section contact">
+      <h2>联系</h2>
+      <dl>
+        <div class="contact-row">
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/Zian-anson" rel="me">github.com/Zian-anson</a></dd>
+        </div>
+        <div class="contact-row">
+          <dt>邮件</dt>
+          <dd><a href="mailto:477448198@qq.com">477448198@qq.com</a></dd>
+        </div>
+      </dl>
+    </footer>
   </div>
 </body>
 </html>
