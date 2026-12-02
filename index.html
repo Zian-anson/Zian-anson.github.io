@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zian · 作品集</title>
+  <title>牛保康 · Zian</title>
+  <meta name="description" content="牛保康（Niu Baokang / Zian）。用 AI 编程做产品。">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       min-height: 100vh;
+      display: flex;
+      align-items: center;
       background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
       color: #e2e8f0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
       line-height: 1.6;
     }
-    .container { max-width: 820px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+    .container { width: 100%; max-width: 820px; margin: 0 auto; padding: 4rem 2rem; }
 
-    /* Header */
-    header { text-align: center; margin-bottom: 4rem; }
+    header { text-align: center; }
     h1 {
       font-size: 3.2rem;
       font-weight: 700;
@@ -30,11 +32,17 @@
       font-size: 1.1rem;
       margin-top: 0.5rem;
     }
+    .tagline-sub {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.95rem;
+      margin-top: 0.35rem;
+    }
     .social-links {
       margin-top: 1.2rem;
       display: flex;
       justify-content: center;
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
     }
     .social-links a {
       color: #a78bfa;
@@ -45,84 +53,8 @@
     }
     .social-links a:hover { border-color: #a78bfa; }
 
-    /* Section */
-    .section-title {
-      font-size: 1rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(255,255,255,0.3);
-      margin-bottom: 1.2rem;
-    }
-
-    /* Project cards */
-    .project-list { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 3rem; }
-    .project {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-      padding: 1.2rem 1.4rem;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .project:hover {
-      background: rgba(255,255,255,0.07);
-      border-color: rgba(255,255,255,0.12);
-    }
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 0.3rem;
-    }
-    .project-name {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      text-decoration: none;
-    }
-    .project-name:hover { color: #a78bfa; }
-    .project-lang {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.35);
-    }
-    .project-desc {
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.5;
-    }
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.5rem;
-    }
-    .tag {
-      font-size: 0.72rem;
-      padding: 0.15rem 0.55rem;
-      border-radius: 4px;
-      background: rgba(167, 139, 250, 0.12);
-      color: #a78bfa;
-      border: 1px solid rgba(167, 139, 250, 0.15);
-    }
-
-    /* Current work */
-    .work-item {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.65);
-      padding: 0.6rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .work-item:last-child { border-bottom: none; }
-    .work-item em { color: #a78bfa; font-style: normal; }
-
-    hr {
-      border: none;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      margin: 2.5rem 0;
-    }
-
     @media (max-width: 600px) {
-      .container { padding: 2rem 1.2rem 4rem; }
+      .container { padding: 2rem 1.2rem; }
       h1 { font-size: 2.4rem; }
     }
   </style>
@@ -130,233 +62,14 @@
 <body>
   <div class="container">
     <header>
-      <h1>Zian</h1>
-      <p class="tagline">building things with AI · multi-agent · voice · automation</p>
+      <h1>牛保康</h1>
+      <p class="tagline">Niu Baokang · Zian</p>
+      <p class="tagline-sub">用 AI 编程做产品：定需求、做架构判断、验收结果</p>
       <div class="social-links">
         <a href="https://github.com/Zian-anson" target="_blank">GitHub</a>
-        <a href="resume.pdf" target="_blank">Resume</a>
+        <a href="mailto:477448198@qq.com">Email</a>
       </div>
     </header>
-
-    <section>
-      <p class="section-title">Projects</p>
-      <div class="project-list">
-
-        <div class="project">
-          <div class="project-header">
-            <span class="project-name">多 Agent 情报搜集系统</span>
-            <span class="project-lang">Python · FastAPI</span>
-          </div>
-          <p class="project-desc">
-            多源科技/产业情报自动搜集系统。4 类采集 Agent（Gemini 关键词搜索 / RSS / GitHub / 爬虫）
-            并行采集，自动去重、分级（S/A/B）、三维度分类。集成 RAG 对话助手和 Obsidian 知识库同步。
-          </p>
-          <div class="project-tags">
-            <span class="tag">multi-agent</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">Gemini</span>
-            <span class="tag">DeepSeek</span>
-            <span class="tag">RAG</span>
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <span class="project-name">NEOLAF 商旅报销系统</span>
-            <span class="project-lang">Python · 飞书 API</span>
-          </div>
-          <p class="project-desc">
-            为 NEOLAF Inc. 开发的 AI 智能报销系统。三盒子本体架构（T-BOX/A-BOX/R-BOX）驱动
-            推理引擎，集成豆包 OCR 发票识别、DeepSeek 合规审查、飞书多维表存储、百度验真。
-          </p>
-          <div class="project-tags">
-            <span class="tag">ontology</span>
-            <span class="tag">DeepSeek</span>
-            <span class="tag">OCR</span>
-            <span class="tag">Feishu API</span>
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <span class="project-name">AI 有声书创作工具</span>
-            <span class="project-lang">Python</span>
-          </div>
-          <p class="project-desc">
-            CosyVoice2 TTS 驱动的文本转有声书工具。支持多角色声音分配（旁白/男主/女主/反派），
-            完整管线：TXT → 分章节 → 逐段 TTS → 合并 MP3。
-          </p>
-          <div class="project-tags">
-            <span class="tag">TTS</span>
-            <span class="tag">CosyVoice2</span>
-            <span class="tag">audio</span>
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <a class="project-name" href="https://github.com/Zian-anson/c5-video-agents" target="_blank">c5-video-agents</a>
-            <span class="project-lang">Python</span>
-          </div>
-          <p class="project-desc">
-            5 个 AG2 Beta 智能体（DeepSeek + MiniMax）协作生成 AI 视频提示词，
-            双模型对抗 + 3 轮互审循环。Director → ScriptWriter → SlideDesigner →
-            TTSDirector → VideoProducer → Critic，模拟真实视频制作流程。
-          </p>
-          <div class="project-tags">
-            <span class="tag">multi-agent</span>
-            <span class="tag">AG2</span>
-            <span class="tag">video generation</span>
-            <span class="tag">DeepSeek</span>
-            <span class="tag">MiniMax</span>
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <span class="project-name">智引 AI 导航导师</span>
-            <span class="project-lang">JavaScript · Chrome Ext</span>
-          </div>
-          <p class="project-desc">
-            面向高校教育场景的 AI 导航助手 Chrome 扩展。语音/文字输入在教学平台上
-            定位功能、理解课程内容、完成学习任务。DeepSeek + SiliconFlow（ASR/TTS）
-            驱动，SVG 数字人交互。第三届教育数字人大赛全国三等奖。
-          </p>
-          <div class="project-tags">
-            <span class="tag">Chrome Extension MV3</span>
-            <span class="tag">DeepSeek</span>
-            <span class="tag">voice interaction</span>
-            <span class="tag">education</span>
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <span class="project-name">ai-video-pipeline</span>
-            <span class="project-lang">Pipeline</span>
-          </div>
-          <p class="project-desc">
-            全自动 AI 视频管线 — PPT → 视频生成、口播、GIF 动图、表情包。
-            HTML + Chrome 渲染幻灯片 + edge-tts 口播 + ffmpeg 合成。
-          </p>
-          <div class="project-tags">
-            <span class="tag">video pipeline</span>
-            <span class="tag">TTS</span>
-            <span class="tag">ffmpeg</span>
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <span class="project-name">dom-to-pptx</span>
-            <span class="project-lang">JavaScript</span>
-          </div>
-          <p class="project-desc">
-            DOM 结构 → PowerPoint 幻灯片转换工具，将网页内容直接导出为 .pptx 格式。
-          </p>
-          <div class="project-tags">
-            <span class="tag">pptx</span>
-            <span class="tag">dom</span>
-            <span class="tag">export</span>
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <span class="project-name">ppt-agent-skills</span>
-            <span class="project-lang">Fork</span>
-          </div>
-          <p class="project-desc">
-            基于 GitHub 690⭐ 项目的 AI PPT 技能库，探索智能体驱动的幻灯片生成。
-          </p>
-          <div class="project-tags">
-            <span class="tag">presentation</span>
-            <span class="tag">AI agent</span>
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <a class="project-name" href="https://github.com/Zian-anson/the-first-repos" target="_blank">the-first-repos</a>
-            <span class="project-lang">—</span>
-          </div>
-          <p class="project-desc">
-            第一个仓库。从这里开始。
-          </p>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <a class="project-name" href="https://github.com/Zian-anson/hermeshub" target="_blank">hermeshub</a>
-            <span class="project-lang">Fork</span>
-          </div>
-          <p class="project-desc">
-            HermesHub — Nous Research 推出的 Hermes Agent 技能市场。
-            Browse, share, and install community skills.
-          </p>
-          <div class="project-tags">
-            <span class="tag">Hermes Agent</span>
-            <span class="tag">skills</span>
-            <span class="tag">community</span>
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <a class="project-name" href="https://github.com/Zian-anson/gemini-balance-lite" target="_blank">gemini-balance-lite</a>
-            <span class="project-lang">Fork</span>
-          </div>
-          <p class="project-desc">
-            Gemini API 代理 — 把 Gemini API 免费中转到国内，聚合多个 Key 实现负载均衡。
-          </p>
-          <div class="project-tags">
-            <span class="tag">Gemini</span>
-            <span class="tag">proxy</span>
-            <span class="tag">load balancing</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <hr>
-
-    <section>
-      <p class="section-title">Currently exploring</p>
-      <div class="work-item">
-        <em>Multi-Agent Collaboration</em> — 用 Hermes Agent + Claude Code / OpenClaw 实现"两个真正的工程师一起工作"：互相看工作、给建议、code review。
-      </div>
-      <div class="work-item">
-        <em>TTS / ASR Architecture</em> — 浏览器语音流水线：SiliconFlow CosyVoice2 + SenseVoice，getUserMedia 录音，双重回退策略。
-      </div>
-      <div class="work-item">
-        <em>Autonomous AI Pipeline</em> — 全自动内容生产线：从 PPT 幻灯片到 AI 口播视频，cron 驱动的定时任务编排。
-      </div>
-      <div class="work-item">
-        <em>Student Morning Report</em> — 每日 05:00 向飞书群投递编程早报（3 终端指令 + 3 语法点），面向新手的分阶段学习计划。
-      </div>
-    </section>
-
-    <hr>
-
-    <section>
-      <p class="section-title">Tech stack</p>
-      <div class="project-tags" style="margin-top:0">
-        <span class="tag">Python</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">TypeScript</span>
-        <span class="tag">AG2 Beta</span>
-        <span class="tag">DeepSeek</span>
-        <span class="tag">MiniMax</span>
-        <span class="tag">SiliconFlow</span>
-        <span class="tag">Chrome Ext MV3</span>
-        <span class="tag">Hermes Agent</span>
-        <span class="tag">OpenClaw</span>
-        <span class="tag">GitHub Actions</span>
-        <span class="tag">ffmpeg</span>
-        <span class="tag">Docker</span>
-      </div>
-    </section>
   </div>
 </body>
 </html>
